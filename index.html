@@ -165,6 +165,13 @@
   .player-note{flex-basis:100%;color:var(--muted);font-size:.9rem;margin:0;display:none}
   .player-note.show{display:block}
   .player-note strong{color:var(--amber)}
+  .player{flex-direction:column;align-items:stretch;gap:14px}
+  .player-head{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .caster-embed{width:100%;min-height:120px;border-radius:14px;overflow:hidden;background:rgba(7,9,12,.45)}
+  .caster-embed iframe{width:100%!important;max-width:100%;border:0;display:block}
+  .caster-embed a{color:var(--muted);font-size:.85rem}
+  .player .player-note{display:block}
+  a.play-btn{text-decoration:none}
   @media(max-width:640px){
     .player{gap:14px;padding:16px}
     .volume{display:none}
@@ -482,7 +489,7 @@
       <a href="#mitmachen">Mitmachen</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <span class="nav-status"><i aria-hidden="true"></i><span class="long">Sendestart in Vorbereitung</span><span class="short">Bald on air</span></span>
+    <span class="nav-status"><i aria-hidden="true"></i><span class="long">Sender eingerichtet · Sendestart bald</span><span class="short">Bald on air</span></span>
   </div>
 </header>
 
@@ -503,21 +510,18 @@
     </div>
 
     <div class="player" id="player">
-      <button class="play-btn" id="playBtn" type="button" aria-label="BERLINPULS abspielen">
-        <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
-        <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
-      </button>
-      <div class="player-meta">
-        <div class="live-row"><span class="onair-dot" id="onairDot"></span><span id="playerState">Bald on air</span></div>
-        <div class="show-name" id="playerShow">BERLINPULS Live-Stream</div>
-        <div class="show-sub" id="playerSub">Der Stream startet in Kürze – das Programm steht schon.</div>
+      <div class="player-head">
+        <div class="player-meta">
+          <div class="live-row"><span class="onair-dot" id="onairDot"></span><span id="playerState">Live-Player · Sender eingerichtet</span></div>
+          <div class="show-name" id="playerShow">BERLINPULS Live-Stream</div>
+          <div class="show-sub" id="playerSub">Sobald der erste Stream läuft, hörst du BERLINPULS hier live.</div>
+        </div>
+        <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
-      <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="volume">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
-        <input type="range" id="volume" min="0" max="100" value="80" aria-label="Lautstärke" />
+      <div class="caster-embed">
+        <div data-type="podcastsPlayer" data-publicToken="2c82fcea-e628-4de0-93d5-55bac1559be8" data-theme="dark" data-color="2f7bff" data-channelId="a3737772-342d-4caa-bb9e-de400a32832e" data-rendered="false" class="cstrEmbed"><a href="https://www.caster.fm">Shoutcast Hosting</a> <a href="https://www.caster.fm">Stream Hosting</a> <a href="https://www.caster.fm">Radio Server Hosting</a></div>
       </div>
-      <p class="player-note" id="playerNote" role="status"></p>
+      <p class="player-note" id="playerNote" role="status"><strong>Fast on air:</strong> Der Sender ist bei Caster.fm eingerichtet – der Sendestart folgt, sobald der erste Stream läuft. Dann einfach hier auf Play drücken.</p>
     </div>
   </div>
 </div>
@@ -802,13 +806,13 @@
       <details>
         <summary>Wie kann ich BERLINPULS hören?</summary>
         <div class="faq-body">
-          <p>Ganz einfach hier auf der Website: Sobald der Stream läuft, drückst du oben auf den Play-Button – im Browser auf dem Handy, Tablet oder Computer, ohne App und ohne Anmeldung. Der Mini-Player am unteren Bildschirmrand begleitet dich beim Scrollen.</p>
+          <p>Ganz einfach hier auf der Website: Sobald der erste Stream läuft, drückst du im Live-Player oben auf den Play-Button – im Browser auf dem Handy, Tablet oder Computer, ohne App und ohne Anmeldung. Die Leiste am unteren Bildschirmrand bringt dich jederzeit zurück zum Player.</p>
         </div>
       </details>
       <details>
         <summary>Wann geht es los?</summary>
         <div class="faq-body">
-          <p>Der Sendestart ist in Vorbereitung: Programm, Sendungen und Wunschbox stehen schon, der Stream wird gerade eingerichtet. Das genaue Startdatum geben wir hier auf der Website bekannt – schau einfach wieder vorbei.</p>
+          <p>Der Sender ist bei Caster.fm eingerichtet, Programm, Sendungen und Wunschbox stehen schon. Der Sendestart folgt, sobald der erste Stream läuft – dann hörst du BERLINPULS direkt hier im Live-Player. Das genaue Startdatum geben wir hier auf der Website bekannt.</p>
         </div>
       </details>
       <details>
@@ -893,7 +897,7 @@
       <div class="legal-box" id="datenschutz">
         <h3>Datenschutz <span class="placeholder-tag">Platzhalter</span></h3>
         <p>Diese Website kommt ohne Nutzerkonten aus. Wunschbox und Mitmachen-Formular bereiten deine Eingaben nur in deinem Browser vor und übertragen sie nicht.</p>
-        <p>Beim Aufruf der Seite und später beim Hören des Streams können technisch notwendige Verbindungsdaten beim jeweiligen Hosting- bzw. Stream-Anbieter anfallen. Die vollständige Datenschutzerklärung wird vor dem Sendestart hier veröffentlicht.</p>
+        <p>Der Live-Player wird von Caster.fm geladen; beim Aufruf der Seite und beim Hören des Streams können technisch notwendige Verbindungsdaten beim jeweiligen Hosting- bzw. Stream-Anbieter (Caster.fm) anfallen. Die vollständige Datenschutzerklärung wird vor dem Sendestart hier veröffentlicht.</p>
       </div>
     </div>
   </div>
@@ -920,13 +924,12 @@
 <!-- Sticky Mini-Player -->
 <div class="mini" id="miniPlayer">
   <div class="mini-inner">
-    <button class="play-btn" id="miniPlayBtn" type="button" aria-label="BERLINPULS abspielen">
+    <a class="play-btn" href="#player" aria-label="Zum Live-Player springen">
       <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
-      <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
-    </button>
+    </a>
     <div class="mini-meta">
       <div class="t" id="miniTitle">BERLINPULS</div>
-      <div class="s" id="miniSub">Sendestart in Vorbereitung</div>
+      <div class="s" id="miniSub">Sender eingerichtet · Sendestart bald</div>
     </div>
     <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <a class="wish-link" href="#wunschbox">Wunschbox</a>
@@ -936,14 +939,6 @@
 <script>
 (function(){
   "use strict";
-
-  /* ============================================================
-     STREAM-KONFIGURATION
-     Sobald der Caster.fm-Account steht: hier die Stream-URL
-     eintragen (z. B. "https://...caster.fm:.../stream").
-     Danach funktionieren Play-Button und Lautstärke sofort.
-     ============================================================ */
-  var STREAM_URL = "";
 
   /* ---------- Programmplan ---------- */
   // start/end in Stunden (Berliner Zeit), end darf 24 sein
@@ -1034,12 +1029,10 @@
     document.getElementById("nowLeft").textContent = leftTxt;
 
     // Player- und Miniplayer-Beschriftung
-    if (!STREAM_URL){
-      document.getElementById("playerShow").textContent = "Gerade im Programmplan: " + c.title;
-      document.getElementById("playerSub").textContent = fmtHour(c.start) + "–" + fmtHour(c.end) + " Uhr · " + c.host + " · Stream startet in Kürze";
-      document.getElementById("miniTitle").textContent = c.title;
-      document.getElementById("miniSub").textContent = fmtHour(c.start) + "–" + fmtHour(c.end) + " Uhr · " + c.host;
-    }
+    document.getElementById("playerShow").textContent = "Gerade im Programmplan: " + c.title;
+    document.getElementById("playerSub").textContent = fmtHour(c.start) + "–" + fmtHour(c.end) + " Uhr · " + c.host + " · Sendestart, sobald der erste Stream läuft";
+    document.getElementById("miniTitle").textContent = c.title;
+    document.getElementById("miniSub").textContent = fmtHour(c.start) + "–" + fmtHour(c.end) + " Uhr · " + c.host + " · zum Live-Player";
   }
 
   /* ---------- Sendeplan-Tafel ---------- */
@@ -1130,75 +1123,6 @@
     genreBtns.appendChild(btn);
   });
   selectGenre(0);
-
-  /* ---------- Player ---------- */
-  var audio = null;
-  var playing = false;
-  var playBtn = document.getElementById("playBtn");
-  var miniPlayBtn = document.getElementById("miniPlayBtn");
-  var playerNote = document.getElementById("playerNote");
-  var volume = document.getElementById("volume");
-
-  function setPlayingUI(on){
-    playing = on;
-    document.body.classList.toggle("is-playing", on);
-    [playBtn, miniPlayBtn].forEach(function(b){
-      b.classList.toggle("playing", on);
-      b.setAttribute("aria-label", on ? "BERLINPULS pausieren" : "BERLINPULS abspielen");
-    });
-    document.getElementById("onairDot").classList.toggle("live", on);
-    document.getElementById("playerState").textContent = on ? "Live on air" : (STREAM_URL ? "Bereit" : "Bald on air");
-    if (on){
-      var s = currentShows();
-      document.getElementById("playerShow").textContent = s.current.title;
-      document.getElementById("playerSub").textContent = fmtHour(s.current.start) + "–" + fmtHour(s.current.end) + " Uhr · " + s.current.host;
-      document.getElementById("miniTitle").textContent = s.current.title;
-      document.getElementById("miniSub").textContent = "Live · BERLINPULS";
-    }
-  }
-
-  function togglePlay(){
-    if (!STREAM_URL){
-      playerNote.innerHTML = "<strong>Noch nicht on air:</strong> Der Stream wird gerade eingerichtet. Das Programm oben zeigt schon, was dich erwartet – schau bald wieder vorbei.";
-      playerNote.classList.add("show");
-      document.getElementById("player").scrollIntoView({behavior:"smooth", block:"center"});
-      return;
-    }
-    if (!audio){
-      audio = new Audio(STREAM_URL);
-      audio.preload = "none";
-      audio.volume = volume.value / 100;
-      audio.addEventListener("playing", function(){ setPlayingUI(true); });
-      audio.addEventListener("pause", function(){ setPlayingUI(false); });
-      audio.addEventListener("error", function(){
-        setPlayingUI(false);
-        playerNote.innerHTML = "<strong>Stream gerade nicht erreichbar.</strong> Versuch es in ein paar Minuten noch einmal.";
-        playerNote.classList.add("show");
-      });
-    }
-    if (playing){
-      audio.pause();
-      audio.removeAttribute("src");
-      audio.load();
-      audio = null;
-      setPlayingUI(false);
-    } else {
-      playerNote.classList.remove("show");
-      audio.play().catch(function(){
-        playerNote.innerHTML = "<strong>Stream gerade nicht erreichbar.</strong> Versuch es in ein paar Minuten noch einmal.";
-        playerNote.classList.add("show");
-      });
-    }
-  }
-  playBtn.addEventListener("click", togglePlay);
-  miniPlayBtn.addEventListener("click", togglePlay);
-  volume.addEventListener("input", function(){
-    if (audio) audio.volume = volume.value / 100;
-  });
-  if (STREAM_URL){
-    document.getElementById("playerState").textContent = "Bereit";
-    document.querySelector(".nav-status").innerHTML = "<i aria-hidden='true' style='background:var(--red)'></i>Live-Stream bereit";
-  }
 
   /* ---------- Wunschbox ---------- */
   var wishName = document.getElementById("wishName");
@@ -1305,5 +1229,6 @@
   }, 30000);
 })();
 </script>
+<script src="https://cdn.cloud.caster.fm/widgets/embed.js"></script>
 </body>
 </html>
