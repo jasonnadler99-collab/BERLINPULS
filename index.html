@@ -1255,11 +1255,11 @@ document.querySelectorAll('a[href$=".html"]').forEach(function(a){
     if(map[href]){
       var sec=document.getElementById(map[href]);
       if(sec){sec.style.display='block';sec.style.paddingTop='30px';}
-      if(hero){hero.style.display='block';}
+      if(hero){hero.style.display='none';}
       document.querySelectorAll('.hero h1,.hero .lead,.hero .hero-actions,.now-next,.ticker').forEach(function(e){e.style.display='none';});
       var hc=document.querySelector('.hero-content'); if(hc){hc.style.paddingTop='90px';hc.style.paddingBottom='20px';}
     }else{
-      if(hero){hero.style.display='block';}
+      if(hero){hero.style.display='none';}
       document.querySelectorAll('.hero h1,.hero .lead,.hero .hero-actions,.now-next,.ticker').forEach(function(e){e.style.display='';});
       var hc2=document.querySelector('.hero-content'); if(hc2){hc2.style.paddingTop='';hc2.style.paddingBottom='';}
     }
