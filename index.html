@@ -1164,10 +1164,10 @@
       return;
     }
     formNote.textContent = "Wunsch wird gesendet …";
-    fetch("https://formsubmit.co/ajax/fcde88c2026679f647967149d285bccb", {
+    fetch("https://formspree.io/f/mvkrqpqk", {
       method: "POST",
       headers: {"Content-Type": "application/json", "Accept": "application/json"},
-      body: JSON.stringify({_subject: "BERLINPULS Musikwunsch", Wunsch: t})
+      body: JSON.stringify({_subject: "BERLINPULS Musikwunsch", message: t})
     }).then(function(r){
       if (!r.ok) throw new Error("send failed");
       formNote.textContent = "Wunsch gesendet. Danke, er ist im Studio angekommen.";
