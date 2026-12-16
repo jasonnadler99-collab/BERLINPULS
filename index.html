@@ -1253,7 +1253,7 @@ footer{margin-top:20px}
 document.querySelectorAll('a[href$=".html"]').forEach(function(a){
   a.addEventListener('click', function(ev){
     var href=a.getAttribute('href')||'';
-    var map={'programm.html':'programm','sendungen.html':'sendungen','musik.html':'musik','wunschbox.html':'wunschbox','mitmachen.html':'mitmachen','faq.html':'faq','moderator.html':'moderator','kontakt.html':'kontakt','impressum.html':'kontakt','datenschutz.html':'kontakt'};
+    var map={'programm.html':'programm','sendungen.html':'sendungen','musik.html':'musik','wunschbox.html':'wunschbox','mitmachen.html':'mitmachen','faq.html':'faq','moderator.html':'moderator','kontakt.html':'kontakt','impressum.html':'rechtliches','datenschutz.html':'rechtliches'};
     ev.preventDefault();
     document.querySelectorAll('section.section').forEach(function(s){s.style.display='none';});
     var hero=document.querySelector('.hero');
