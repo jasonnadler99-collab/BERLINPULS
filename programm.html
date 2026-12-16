@@ -170,6 +170,8 @@
   .caster-embed{width:100%;min-height:120px;border-radius:14px;overflow:hidden;background:rgba(7,9,12,.45)}
   .caster-embed iframe{width:100%!important;max-width:100%;border:0;display:block}
   .caster-embed a{color:var(--muted);font-size:.85rem}
+  .now-playing-line{display:none;margin:12px 0 0;padding:10px 14px;border:1px solid rgba(47,123,255,.55);border-radius:12px;background:rgba(47,123,255,.12);color:#fff;font-weight:600}
+  .now-playing-line.show{display:block}
   .player .player-note{display:block}
   a.play-btn{text-decoration:none}
   @media(max-width:640px){
@@ -528,6 +530,7 @@ footer{margin-top:20px}
       <div class="caster-embed">
         <div data-type="newStreamPlayer" data-publicToken="2c82fcea-e628-4de0-93d5-55bac1559be8" data-theme="dark" data-color="2f7bff" data-channelId="a3737772-342d-4caa-bb9e-de400a32832e" data-rendered="false" class="cstrEmbed"><a href="https://www.caster.fm">Shoutcast Hosting</a> <a href="https://www.caster.fm">Stream Hosting</a> <a href="https://www.caster.fm">Radio Server Hosting</a></div>
       </div>
+      <p class="now-playing-line" id="nowPlayingLine" role="status" aria-live="polite"></p>
       <p class="player-note" id="playerNote" role="status"><strong>Live:</strong> Drücke im Player auf Play und höre BERLINPULS direkt hier.</p>
     </div>
   </div>
@@ -1036,7 +1039,7 @@ footer{margin-top:20px}
     document.getElementById("nowLeft").textContent = leftTxt;
 
     // Player- und Miniplayer-Beschriftung
-    document.getElementById("playerShow").textContent = "Gerade im Programmplan: " + c.title;
+    /* Ueberschrift "BERLINPULS Live hoeren" bleibt stehen, damit der Player sofort findbar ist. */
     document.getElementById("playerSub").textContent = fmtHour(c.start) + "–" + fmtHour(c.end) + " Uhr · " + c.host + " · jetzt live hören";
     document.getElementById("miniTitle").textContent = c.title;
     document.getElementById("miniSub").textContent = fmtHour(c.start) + "–" + fmtHour(c.end) + " Uhr · " + c.host + " · zum Live-Player";
@@ -1274,6 +1277,57 @@ document.querySelector('.play-btn').addEventListener('click',function(ev){
   ev.preventDefault();
   document.querySelectorAll('section.section').forEach(function(s){s.style.display='none';});var hero=document.querySelector('.hero');if(hero){hero.style.display='block';}document.querySelectorAll('.hero h1,.hero .lead,.hero .hero-actions,.now-next').forEach(function(e){e.style.display='';});history.pushState({},'','index.html');var p=document.getElementById('player');if(p){p.scrollIntoView({behavior:'smooth'});}
 });
+</script>
+
+<script>
+/* Eigene Jetzt-laeuft-Zeile: fragt den oeffentlichen Caster.fm/Icecast-Status
+   alle 15 Sekunden ab und aktualisiert nur diese Zeile.
+   Seite und Player werden nicht neu geladen, die Musik laeuft weiter. */
+(function(){
+  var el=document.getElementById("nowPlayingLine");
+  if(!el) return;
+  var url="https://sapircast.caster.fm:12075/admin/publicstats.json";
+  function show(title){
+    if(title){ el.textContent="\uD83C\uDFB5 Jetzt l\u00e4uft: "+title; el.classList.add("show"); }
+    else { el.classList.remove("show"); }
+  }
+  function titleOf(src){
+    if(!src || typeof src!=="object") return "";
+    if(src["display-title"]) return String(src["display-title"]).trim();
+    if(src.metadata && src.metadata.x_icy_title) return String(src.metadata.x_icy_title).trim();
+    if(src.title) return String(src.title).trim();
+    return "";
+  }
+  function pick(data){
+    try{
+      /* Caster.fm liefert ein Array; ein Element enthaelt source als Objekt
+         mit dem Mountpoint als Schluessel, z. B. source["/O40TM"]. */
+      var items=Array.isArray(data)?data:[data];
+      for(var i=0;i<items.length;i++){
+        var src=items[i] && (items[i].source || (items[i].icestats && items[i].icestats.source));
+        if(!src) continue;
+        var direct=titleOf(src);
+        if(direct) return direct;
+        if(Array.isArray(src)){
+          for(var j=0;j<src.length;j++){ var t=titleOf(src[j]); if(t) return t; }
+        }else{
+          for(var k in src){ var t2=titleOf(src[k]); if(t2) return t2; }
+        }
+      }
+    }catch(e){}
+    return "";
+  }
+  function update(){
+    fetch(url,{cache:"no-store"}).then(function(r){
+      if(!r.ok) throw new Error("status "+r.status);
+      return r.json();
+    }).then(function(data){ show(pick(data)); })
+      .catch(function(){ /* Zeile bleibt wie sie ist bzw. versteckt */ });
+  }
+  update();
+  setInterval(update,15000);
+  document.addEventListener("visibilitychange",function(){ if(!document.hidden) update(); });
+})();
 </script>
 </body>
 </html>
