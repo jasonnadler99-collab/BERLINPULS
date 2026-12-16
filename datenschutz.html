@@ -482,7 +482,7 @@ section.section h2{font-size:clamp(28px,4vw,42px);margin-bottom:10px}
 section.section .section-lead,section.section>p{max-width:720px;line-height:1.6;color:#c7d0dd}
 .board,.wish,.faq-item,.show-card,.genre-panel{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:20px}
 footer{margin-top:20px}
-</style><style>.ticker{display:none!important} section.section{padding-top:110px!important}</style><style>.mini{display:none!important}</style><style>.hero-content{padding-top:230px!important}</style><style>.host-badge img{height:320px!important;object-fit:cover!important;object-position:center top!important;width:100%!important}</style><style>header.nav{background:#07090c!important;backdrop-filter:none!important}</style><style>.host-badge{aspect-ratio:auto!important;height:auto!important}.host-badge img{height:auto!important;max-height:none!important;object-fit:contain!important}</style><style>.player{border:2px solid #2f7bff!important;border-radius:20px!important;padding:22px!important;background:rgba(47,123,255,.12)!important;box-shadow:0 0 40px rgba(47,123,255,.35)!important;margin-top:28px!important}.player .show-name{font-size:28px!important}</style><style>.hero-kicker,.wordmark,.pulse-line,.hero-tag,.hero-actions{display:none!important}.hero-content{padding-top:110px!important}</style><style>.hero{display:none} section.section{display:none} section#kontakt{display:block;padding-top:110px}</style></head>
+</style><style>.ticker{display:none!important} section.section{padding-top:110px!important}</style><style>.mini{display:none!important}</style><style>.hero-content{padding-top:230px!important}</style><style>.host-badge img{height:320px!important;object-fit:cover!important;object-position:center top!important;width:100%!important}</style><style>header.nav{background:#07090c!important;backdrop-filter:none!important}</style><style>.host-badge{aspect-ratio:auto!important;height:auto!important}.host-badge img{height:auto!important;max-height:none!important;object-fit:contain!important}</style><style>.player{border:2px solid #2f7bff!important;border-radius:20px!important;padding:22px!important;background:rgba(47,123,255,.12)!important;box-shadow:0 0 40px rgba(47,123,255,.35)!important;margin-top:28px!important}.player .show-name{font-size:28px!important}</style><style>.hero-kicker,.wordmark,.pulse-line,.hero-tag,.hero-actions{display:none!important}.hero-content{padding-top:110px!important}</style><style>.hero{display:none} section.section{display:none} section#rechtliches{display:block;padding-top:110px}</style></head>
 <body>
 <a class="skip-link" href="programm.html">Zum Programm springen</a>
 
@@ -871,7 +871,8 @@ footer{margin-top:20px}
       <div class="contact-box">
         <h3>Schreib uns</h3>
         <p>E-Mail: <a href="mailto:jasonmikenadler@gmail.com">jasonmikenadler@gmail.com</a></p>
-        <div class="social-row">
+        <form class="wish" id="contactForm"><div class="field"><label>Dein Name</label><input id="contactName" required></div><div class="field"><label>Nachricht</label><textarea id="contactMsg" required></textarea></div><button class="btn-primary" type="submit">Nachricht senden</button><p class="form-note" id="contactNote"></p></form>
+<script>document.getElementById('contactForm').addEventListener('submit',function(ev){ev.preventDefault();var t='Name: '+document.getElementById('contactName').value+'\nNachricht: '+document.getElementById('contactMsg').value;fetch('https://formspree.io/f/mvkrqpqk',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'BERLINPULS Kontakt',message:t})}).then(function(r){document.getElementById('contactNote').textContent=r.ok?'Nachricht gesendet. Danke!':'Senden hat nicht geklappt.';});});</script><div class="social-row">
           <a class="btn-ghost" href="wunschbox.html">Zur Wunschbox</a>
           <a class="btn-ghost" href="mitmachen.html">Mitmachen</a>
         </div>
@@ -1252,7 +1253,7 @@ footer{margin-top:20px}
 document.querySelectorAll('a[href$=".html"]').forEach(function(a){
   a.addEventListener('click', function(ev){
     var href=a.getAttribute('href')||'';
-    var map={'programm.html':'programm','sendungen.html':'sendungen','musik.html':'musik','wunschbox.html':'wunschbox','mitmachen.html':'mitmachen','faq.html':'faq','moderator.html':'moderator','kontakt.html':'kontakt','impressum.html':'kontakt','datenschutz.html':'kontakt'};
+    var map={'programm.html':'programm','sendungen.html':'sendungen','musik.html':'musik','wunschbox.html':'wunschbox','mitmachen.html':'mitmachen','faq.html':'faq','moderator.html':'moderator','kontakt.html':'kontakt','impressum.html':'rechtliches','datenschutz.html':'rechtliches'};
     ev.preventDefault();
     document.querySelectorAll('section.section').forEach(function(s){s.style.display='none';});
     var hero=document.querySelector('.hero');
