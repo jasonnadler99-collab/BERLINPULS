@@ -1268,5 +1268,13 @@ document.querySelectorAll('a[href$=".html"]').forEach(function(a){
   });
 });
 </script>
+<script>
+document.querySelector('.play-btn').addEventListener('click',function(ev){
+  ev.preventDefault();
+  var btn=document.querySelector('#player button, #player [role="button"], .caster-widget button');
+  if(btn){btn.click();}
+  else{window.scrollTo(0,0);}
+});
+</script>
 </body>
 </html>
