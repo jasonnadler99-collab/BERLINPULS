@@ -786,9 +786,9 @@
         </div>
         <button class="btn-primary" type="submit">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          Nachricht kopieren
+          Nachricht ans Studio senden
         </button>
-        <p class="form-note" id="joinNote">Die Kontaktadresse schalten wir zum Sendestart frei – bis dahin kannst du deine Nachricht hier kopieren und bereithalten.</p>
+        <p class="form-note" id="joinNote">Deine Nachricht wird direkt ans Studio geschickt.</p>
       </form>
     </div>
   </div>
@@ -896,7 +896,7 @@
       </div>
       <div class="legal-box" id="datenschutz">
         <h3>Datenschutz <span class="placeholder-tag">Platzhalter</span></h3>
-        <p>Diese Website kommt ohne Nutzerkonten aus. Wunschbox und Mitmachen-Formular bereiten deine Eingaben nur in deinem Browser vor und übertragen sie nicht.</p>
+        <p>Diese Website kommt ohne Nutzerkonten aus. Wünsche aus der Wunschbox und Nachrichten aus dem Mitmachen-Formular werden über den Formular-Dienst Formspree an das Studio übermittelt.</p>
         <p>Der Live-Player wird von Caster.fm geladen; beim Aufruf der Seite und beim Hören des Streams können technisch notwendige Verbindungsdaten beim jeweiligen Hosting- bzw. Stream-Anbieter (Caster.fm) anfallen. Die vollständige Datenschutzerklärung wird vor dem Sendestart hier veröffentlicht.</p>
       </div>
     </div>
@@ -1211,15 +1211,19 @@
     var lines = ["Mitmachen bei BERLINPULS", "Name: " + joinName.value.trim(), "Interesse: " + joinRole.value];
     if (joinMsg.value.trim()) lines.push("Nachricht: " + joinMsg.value.trim());
     var text = lines.join("\n");
-    function done(){
-      joinNote.textContent = "Nachricht kopiert. Sobald die Kontaktadresse freigeschaltet ist, kannst du sie direkt an BERLINPULS schicken.";
+    joinNote.textContent = "Nachricht wird gesendet …";
+    fetch("https://formspree.io/f/mvkrqpqk", {
+      method: "POST",
+      headers: {"Content-Type": "application/json", "Accept": "application/json"},
+      body: JSON.stringify({_subject: "BERLINPULS Mitmachen", message: text})
+    }).then(function(r){
+      if (!r.ok) throw new Error("send failed");
+      joinNote.textContent = "Nachricht gesendet. Danke, wir melden uns.";
       joinNote.classList.add("ok");
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text, done); });
-    } else {
-      fallbackCopy(text, done);
-    }
+    }).catch(function(){
+      joinNote.textContent = "Senden hat nicht geklappt – bitte später noch einmal versuchen.";
+      joinNote.classList.remove("ok");
+    });
   });
 
   document.getElementById("year").textContent = new Date().getFullYear();
