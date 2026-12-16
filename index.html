@@ -489,7 +489,7 @@
       <a href="#mitmachen">Mitmachen</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <span class="nav-status"><i aria-hidden="true"></i><span class="long">Sender eingerichtet · Sendestart bald</span><span class="short">Bald on air</span></span>
+    <span class="nav-status"><i aria-hidden="true"></i><span class="long">Live on air</span><span class="short">Live</span></span>
   </div>
 </header>
 
@@ -512,7 +512,7 @@
     <div class="player" id="player">
       <div class="player-head">
         <div class="player-meta">
-          <div class="live-row"><span class="onair-dot" id="onairDot"></span><span id="playerState">Live-Player · Sender eingerichtet</span></div>
+          <div class="live-row"><span class="onair-dot" id="onairDot"></span><span id="playerState">Live-Player · On Air</span></div>
           <div class="show-name" id="playerShow">BERLINPULS Live-Stream</div>
           <div class="show-sub" id="playerSub">Sobald der erste Stream läuft, hörst du BERLINPULS hier live.</div>
         </div>
@@ -812,7 +812,7 @@
       <details>
         <summary>Wann geht es los?</summary>
         <div class="faq-body">
-          <p>Der Sender ist bei Caster.fm eingerichtet, Programm, Sendungen und Wunschbox stehen schon. Der Sendestart folgt, sobald der erste Stream läuft – dann hörst du BERLINPULS direkt hier im Live-Player. Das genaue Startdatum geben wir hier auf der Website bekannt.</p>
+          <p>BERLINPULS ist on air. Drücke oben im Live-Player auf Play und höre direkt zu – im Browser auf dem Handy, Tablet oder Computer, ohne App und ohne Anmeldung.</p>
         </div>
       </details>
       <details>
@@ -868,7 +868,7 @@
       </div>
       <div class="contact-box">
         <h3>BERLINPULS folgen</h3>
-        <p>Sendestart, Live-Termine und Blicke hinter die Kulissen – die Social-Media-Kanäle von BERLINPULS starten zusammen mit dem Sender.</p>
+        <p>Live-Termine und Blicke hinter die Kulissen – die Social-Media-Kanäle von BERLINPULS starten bald.</p>
         <div class="social-row">
           <span class="social-soon"><i aria-hidden="true"></i>Instagram · folgt</span>
           <span class="social-soon"><i aria-hidden="true"></i>TikTok · folgt</span>
@@ -929,7 +929,7 @@
     </a>
     <div class="mini-meta">
       <div class="t" id="miniTitle">BERLINPULS</div>
-      <div class="s" id="miniSub">Sender eingerichtet · Sendestart bald</div>
+      <div class="s" id="miniSub">Live on air</div>
     </div>
     <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <a class="wish-link" href="#wunschbox">Wunschbox</a>
@@ -1030,7 +1030,7 @@
 
     // Player- und Miniplayer-Beschriftung
     document.getElementById("playerShow").textContent = "Gerade im Programmplan: " + c.title;
-    document.getElementById("playerSub").textContent = fmtHour(c.start) + "–" + fmtHour(c.end) + " Uhr · " + c.host + " · Sendestart, sobald der erste Stream läuft";
+    document.getElementById("playerSub").textContent = fmtHour(c.start) + "–" + fmtHour(c.end) + " Uhr · " + c.host + " · jetzt live hören";
     document.getElementById("miniTitle").textContent = c.title;
     document.getElementById("miniSub").textContent = fmtHour(c.start) + "–" + fmtHour(c.end) + " Uhr · " + c.host + " · zum Live-Player";
   }
