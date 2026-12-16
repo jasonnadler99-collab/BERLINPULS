@@ -1239,7 +1239,7 @@
 </script>
 <script src="https://cdn.cloud.caster.fm/widgets/embed.js"></script>
 <script>
-document.querySelectorAll('.nav-links a, .brand').forEach(function(a){
+document.querySelectorAll('a[href$=".html"]').forEach(function(a){
   a.addEventListener('click', function(ev){
     var href=a.getAttribute('href')||'';
     var map={'programm.html':'programm','sendungen.html':'sendungen','musik.html':'musik','wunschbox.html':'wunschbox','mitmachen.html':'mitmachen','faq.html':'faq'};
