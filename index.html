@@ -480,7 +480,7 @@ section.section h2{font-size:clamp(28px,4vw,42px);margin-bottom:10px}
 section.section .section-lead,section.section>p{max-width:720px;line-height:1.6;color:#c7d0dd}
 .board,.wish,.faq-item,.show-card,.genre-panel{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:20px}
 footer{margin-top:20px}
-</style></head>
+</style><style>.ticker{display:none!important} section.section{padding-top:110px!important}</style></head>
 <body>
 <a class="skip-link" href="programm.html">Zum Programm springen</a>
 
@@ -1254,7 +1254,7 @@ document.querySelectorAll('a[href$=".html"]').forEach(function(a){
     var hero=document.querySelector('.hero');
     if(map[href]){
       var sec=document.getElementById(map[href]);
-      if(sec){sec.style.display='block';sec.style.paddingTop='30px';}
+      if(sec){sec.style.display='block';sec.style.paddingTop='110px';}
       if(hero){hero.style.display='none';}
       document.querySelectorAll('.hero h1,.hero .lead,.hero .hero-actions,.now-next,.ticker').forEach(function(e){e.style.display='none';});
       var hc=document.querySelector('.hero-content'); if(hc){hc.style.paddingTop='90px';hc.style.paddingBottom='20px';}
@@ -1271,9 +1271,7 @@ document.querySelectorAll('a[href$=".html"]').forEach(function(a){
 <script>
 document.querySelector('.play-btn').addEventListener('click',function(ev){
   ev.preventDefault();
-  var btn=document.querySelector('#player button, #player [role="button"], .caster-widget button');
-  if(btn){btn.click();}
-  else{window.scrollTo(0,0);}
+  document.querySelectorAll('section.section').forEach(function(s){s.style.display='none';});var hero=document.querySelector('.hero');if(hero){hero.style.display='block';}document.querySelectorAll('.hero h1,.hero .lead,.hero .hero-actions,.now-next').forEach(function(e){e.style.display='';});history.pushState({},'','index.html');var p=document.getElementById('player');if(p){p.scrollIntoView({behavior:'smooth'});}
 });
 </script>
 </body>
