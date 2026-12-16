@@ -923,9 +923,9 @@ footer{margin-top:20px}
       <a href="mitmachen.html">Mitmachen</a>
       <a href="moderator.html">Moderator</a>
       <a href="faq.html">FAQ</a>
-      <a href="#kontakt">Kontakt</a>
-      <a href="#impressum">Impressum</a>
-      <a href="#datenschutz">Datenschutz</a>
+      <a href="kontakt.html">Kontakt</a>
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
     </nav>
     <small>© <span id="year">2026</span> BERLINPULS · Internetradio aus Berlin</small>
   </div>
@@ -1252,7 +1252,7 @@ footer{margin-top:20px}
 document.querySelectorAll('a[href$=".html"]').forEach(function(a){
   a.addEventListener('click', function(ev){
     var href=a.getAttribute('href')||'';
-    var map={'programm.html':'programm','sendungen.html':'sendungen','musik.html':'musik','wunschbox.html':'wunschbox','mitmachen.html':'mitmachen','faq.html':'faq','moderator.html':'moderator'};
+    var map={'programm.html':'programm','sendungen.html':'sendungen','musik.html':'musik','wunschbox.html':'wunschbox','mitmachen.html':'mitmachen','faq.html':'faq','moderator.html':'moderator','kontakt.html':'kontakt','impressum.html':'kontakt','datenschutz.html':'kontakt'};
     ev.preventDefault();
     document.querySelectorAll('section.section').forEach(function(s){s.style.display='none';});
     var hero=document.querySelector('.hero');
