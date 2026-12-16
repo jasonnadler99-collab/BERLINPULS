@@ -493,6 +493,7 @@ footer{margin-top:20px}
       <a href="musik.html">Musik</a>
       <a href="wunschbox.html">Wunschbox</a>
       <a href="mitmachen.html">Mitmachen</a>
+      <a href="moderator.html">Moderator</a>
       <a href="faq.html">FAQ</a>
     </nav>
     <span class="nav-status"><i aria-hidden="true"></i><span class="long">Live on air</span><span class="short">Live</span></span>
@@ -918,6 +919,7 @@ footer{margin-top:20px}
       <a href="wunschbox.html">Wunschbox</a>
       <a href="#moderator">Moderator</a>
       <a href="mitmachen.html">Mitmachen</a>
+      <a href="moderator.html">Moderator</a>
       <a href="faq.html">FAQ</a>
       <a href="#kontakt">Kontakt</a>
       <a href="#impressum">Impressum</a>
@@ -1248,7 +1250,7 @@ footer{margin-top:20px}
 document.querySelectorAll('a[href$=".html"]').forEach(function(a){
   a.addEventListener('click', function(ev){
     var href=a.getAttribute('href')||'';
-    var map={'programm.html':'programm','sendungen.html':'sendungen','musik.html':'musik','wunschbox.html':'wunschbox','mitmachen.html':'mitmachen','faq.html':'faq'};
+    var map={'programm.html':'programm','sendungen.html':'sendungen','musik.html':'musik','wunschbox.html':'wunschbox','mitmachen.html':'mitmachen','faq.html':'faq','moderator.html':'moderator'};
     ev.preventDefault();
     document.querySelectorAll('section.section').forEach(function(s){s.style.display='none';});
     var hero=document.querySelector('.hero');
