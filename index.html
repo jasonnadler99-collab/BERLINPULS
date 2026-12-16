@@ -871,7 +871,8 @@ footer{margin-top:20px}
       <div class="contact-box">
         <h3>Schreib uns</h3>
         <p>E-Mail: <a href="mailto:jasonmikenadler@gmail.com">jasonmikenadler@gmail.com</a></p>
-        <div class="social-row">
+        <form class="wish" id="contactForm"><div class="field"><label>Dein Name</label><input id="contactName" required></div><div class="field"><label>Nachricht</label><textarea id="contactMsg" required></textarea></div><button class="btn-primary" type="submit">Nachricht senden</button><p class="form-note" id="contactNote"></p></form>
+<script>document.getElementById('contactForm').addEventListener('submit',function(ev){ev.preventDefault();var t='Name: '+document.getElementById('contactName').value+'\nNachricht: '+document.getElementById('contactMsg').value;fetch('https://formspree.io/f/mvkrqpqk',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'BERLINPULS Kontakt',message:t})}).then(function(r){document.getElementById('contactNote').textContent=r.ok?'Nachricht gesendet. Danke!':'Senden hat nicht geklappt.';});});</script><div class="social-row">
           <a class="btn-ghost" href="wunschbox.html">Zur Wunschbox</a>
           <a class="btn-ghost" href="mitmachen.html">Mitmachen</a>
         </div>
